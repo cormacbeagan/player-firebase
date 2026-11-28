@@ -112,13 +112,18 @@ function App() {
   };
 
   const handlePlayist = async () => {
-    const id = await Spotify.checkPlaylist();
-    const result = await Spotify.checkPlaylistTracks(
-      id,
-      state.spotifyId,
-      state.uri
-    );
-    dispatch(setReset({ ...state, ...result }));
+    try {
+      const id = await Spotify.checkPlaylist();
+      const result = await Spotify.checkPlaylistTracks(
+        id,
+        state.spotifyId,
+        state.uri
+      );
+      dispatch(setReset({ ...state, ...result }));
+    } catch (error) {
+      console.log(error);
+      dispatch(setReset({ ...state, displayText: "Couldn't add to Spotify" }));
+    }
   };
 
   const reset = () => {
